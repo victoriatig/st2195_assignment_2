@@ -1,0 +1,21 @@
+library(rvest)
+url <- "https://en.wikipedia.org/wiki/Comma-separated_values"
+webpage <- read_html(url)
+tables <-html_elements(webpage, "table")
+length(tables)
+
+table1 <- html_table(tables[[1]])
+table2 <- html_table(tables[[2]])
+table3 <- html_table(tables[[3]])
+print(table1)
+print(table2)
+print(table3)
+View(table1)
+print(table2)
+names(table2)
+
+write.csv(table2, "r_csv./cars.csv", row.names = FALSE)
+read.csv("r_csv./cars.csv")
+dim(table2)
+names(table2)
+head(table2)
